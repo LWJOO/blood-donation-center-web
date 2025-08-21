@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="main.dao.MainDAO">
+
+	<!-- 전체 조회 -->
+	<select id="mains" resultMap="mainMap">
+	    SELECT TO_CHAR(LOG_DATE, 'YYYY-MM-DD') AS LOG_DATE,
+	    	   BLOOD_TYPE_NO, PRODUCT_TYPE, AVAILABLE_CNT
+	      FROM BLOOD_DONATION_STOCK_LOG
+	     WHERE LOG_DATE LIKE SYSDATE - 1
+	</select>
+	
+	<select id="donationCount" parameterType="Long" resultMap="mydoMap">
+	    SELECT T.BLOOD_DONATION_TYPE_NO,
+		       NVL(D.COUNT, 0) AS COUNT
+		  FROM (
+		         SELECT LEVEL AS BLOOD_DONATION_TYPE_NO
+		           FROM DUAL
+		        CONNECT BY LEVEL &lt; 6
+		       ) T
+		  LEFT JOIN
+		    (SELECT M1.BLOOD_DONATION_TYPE_NO, COUNT(*) AS COUNT
+		       FROM BLOOD_DONATION M1
+		            JOIN ELECTRONIC_SURVEY S1 ON S1.ID = M1.DONOR_ID
+		            JOIN USER_TABLE S2 ON S2.SSN_FRONT = S1.JUMIN_FRONT
+		                               AND S2.SSN_BACK  = S1.JUMIN_BACK
+		      WHERE S2.USER_NO = #{userNo}
+		      GROUP BY M1.BLOOD_DONATION_TYPE_NO
+		    ) D
+		    ON T.BLOOD_DONATION_TYPE_NO = D.BLOOD_DONATION_TYPE_NO
+		ORDER BY T.BLOOD_DONATION_TYPE_NO
+	</select>
+	
+	<select id="myReservation" parameterType="Long" resultMap="myreMap">
+	    SELECT TO_CHAR(M1.RESERVE_DATE, 'YYYY-MM-DD HH24:MM') AS RESERVE_DATE, S1.CENTER_NAME, M1.BLOOD_TYPE_NO
+		  FROM BLOOD_RESERVATION M1
+		       JOIN BLOOD_CENTER S1 ON S1.BLOOD_CENTER_ID = M1.CENTER_NO
+		 WHERE USER_NO = #{userNo}
+		 ORDER BY M1.RESERVE_DATE DESC
+	</select>
+	
+	<resultMap type="bloodVO" id="mainMap">
+	
+		<result column="LOG_DATE"      property="logDate"      />
+		<result column="BLOOD_TYPE_NO" property="bloodTypeNo"  />
+		<result column="PRODUCT_TYPE"  property="productType"  />
+		<result column="AVAILABLE_CNT" property="availableCnt" />
+		
+	</resultMap>
+
+	<resultMap type="donationVO" id="mydoMap">
+	
+		<result column="BLOOD_DONATION_TYPE_NO" property="bloodDonationTypeNo" />
+		
+	</resultMap>
+
+	<resultMap type="reservationVO" id="myreMap">
+	
+		<result column="RESERVE_DATE"  property="reserveDate" />
+		<result column="CENTER_NAME"   property="centerName"  />
+		<result column="BLOOD_TYPE_NO" property="bloodTypeNo" />
+		
+	</resultMap>
+	
+</mapper>

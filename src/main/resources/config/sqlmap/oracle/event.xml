@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="event.dao.EventDAO">
+
+	<!-- 전체 조회 -->
+	<select id="eventList" resultMap="eventMap">
+		SELECT 
+		    EVENT_NO, THUNBNAIL_PATH, TITLE,
+		    TO_CHAR(EVENT_START_DATE, 'YYYY-MM-DD') AS EVENT_START_DATE,
+    		TO_CHAR(EVENT_END_DATE,   'YYYY-MM-DD') AS EVENT_END_DATE
+		 FROM BLOODCROSS_EVENT
+		WHERE SYSDATE BETWEEN EVENT_START_DATE AND EVENT_END_DATE
+		ORDER BY EVENT_START_DATE DESC
+	</select>
+	
+	<select id="eventOne" parameterType="int" resultMap="eventMap">
+		SELECT 
+		    EVENT_NO, IMAGE_PATH, TITLE, CONTENT,
+		    TO_CHAR(EVENT_START_DATE, 'YYYY-MM-DD') AS EVENT_START_DATE,
+    		TO_CHAR(EVENT_END_DATE,   'YYYY-MM-DD') AS EVENT_END_DATE,
+    		TO_CHAR(COND_START_DATE,  'YYYY-MM-DD') AS COND_START_DATE,
+    		TO_CHAR(COND_END_DATE,    'YYYY-MM-DD') AS COND_END_DATE
+		  FROM BLOODCROSS_EVENT
+		 WHERE EVENT_NO = #{no}
+	</select>
+
+	<select id="eventProducts" parameterType="int" resultMap="eventProductMap">
+		SELECT EVENT_PRODUCT_NO, EVENT_NO, PRODUCT_NAME
+		  FROM EVENT_PRODUCT
+		 WHERE EVENT_NO = #{no}
+		 ORDER BY EVENT_PRODUCT_NO
+	</select>
+	
+	<insert id="insertEventApply" parameterType="map">
+	    INSERT INTO BLOOD_EVENT_APPLY (
+	        EVENT_NO, USER_NO, COND_NO, APPLY_DATE
+	    ) VALUES (
+	        #{eventNo}, #{userNo}, #{condNo}, SYSDATE
+	    )
+	</insert>
+	
+	<insert id="insertEvent" parameterType="eventVO" >
+    INSERT INTO BLOODCROSS_EVENT (
+    	EVENT_NO,
+        IMAGE_PATH,
+        THUNBNAIL_PATH,
+        TITLE,
+        CONTENT,
+        WRITER_NO,
+        EVENT_START_DATE,
+        EVENT_END_DATE,
+        COND_START_DATE,
+        COND_END_DATE
+    ) VALUES (
+    	BLOOD_EVENT_SEQ.NEXTVAL,
+        #{imagePath},
+        #{thunbnailPath},
+        #{title},
+        #{content},
+        #{writerNo},
+        TO_DATE(#{eventStartDate} || ' 00:00:00', 'YYYY-MM-DD HH24:MI:SS'),
+	    TO_DATE(#{eventEndDate}   || ' 23:59:59', 'YYYY-MM-DD HH24:MI:SS'),
+	    TO_DATE(#{condStartDate}  || ' 00:00:00', 'YYYY-MM-DD HH24:MI:SS'),
+	    TO_DATE(#{condEndDate}    || ' 23:59:59', 'YYYY-MM-DD HH24:MI:SS')
+        
+    )
+    </insert>
+  
+	<insert id="insertEventProduct" parameterType="String">
+	   INSERT INTO EVENT_PRODUCT (event_product_no, event_no, product_name)
+	   VALUES (EVENT_PRODUCT_SEQ.NEXTVAL, BLOOD_EVENT_SEQ.CURRVAL, #{product})
+	</insert>
+	
+	<select id="selectdonation" parameterType="map" resultType="String">
+		SELECT NAME
+		  FROM (
+				SELECT S2.NAME
+		          FROM BLOOD_DONATION M1
+		               JOIN ELECTRONIC_SURVEY S1 ON S1.ID        = M1.DONOR_ID
+		               JOIN USER_TABLE        S2 ON S2.SSN_FRONT = S1.JUMIN_FRONT
+		                                        AND S2.SSN_BACK  = S1.JUMIN_BACK
+		         WHERE S2.USER_NO = #{userNo}
+		           AND M1.DONATION_TIME BETWEEN TO_DATE(#{startDate}, 'YYYY-MM-DD') AND TO_DATE(#{endDate}, 'YYYY-MM-DD')
+		       )
+		 WHERE ROWNUM = 1
+	</select>
+
+	<resultMap type="kr.ac.kopo.event.vo.EventVO" id="eventMap">
+	
+		<result column="EVENT_NO"         property="eventNo"        />
+		<result column="IMAGE_PATH"       property="imagePath"      />
+		<result column="THUNBNAIL_PATH"   property="thunbnailPath"  />
+		<result column="WRITER_NO"        property="writerNo"       />
+		<result column="EVENT_START_DATE" property="eventStartDate" />
+		<result column="EVENT_END_DATE"   property="eventEndDate"   />
+		<result column="COND_START_DATE"  property="condStartDate"  />
+		<result column="COND_END_DATE"    property="condEndDate"    />
+		
+	</resultMap>
+	
+	<resultMap type="kr.ac.kopo.event.vo.EventProductVO" id="eventProductMap">
+	
+		<result column="EVENT_PRODUCT_NO" property="eventProductNo"  />
+		<result column="EVENT_NO"         property="eventNo"         />
+		<result column="PRODUCT_NAME"     property="productName"     />
+		
+	</resultMap>
+	
+</mapper>

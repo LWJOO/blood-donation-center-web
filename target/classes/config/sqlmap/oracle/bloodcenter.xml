@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="participation.dao.BloodCenterDAO">
+
+	<!-- 전체 센터 조회 -->
+	<select id="selectAllCenters" resultType="kr.ac.kopo.participation.vo.BloodCenterVO" resultMap="reservationMap">
+	    SELECT BLOOD_CENTER_ID, CENTER_TYPE, CENTER_NAME, ADDRESS, PHONE, LATITUDE, LONGITUDE
+	    FROM BLOOD_CENTER
+	</select>
+	
+	<!-- 이름 또는 주소로 검색 -->
+	<select id="searchCenters" parameterType="String" resultType="kr.ac.kopo.participation.vo.BloodCenterVO"  resultMap="reservationMap">
+	    SELECT BLOOD_CENTER_ID, CENTER_TYPE, CENTER_NAME, ADDRESS, PHONE, LATITUDE, LONGITUDE
+	      FROM BLOOD_CENTER
+	     WHERE CENTER_NAME LIKE '%' || #{query} || '%'
+            OR ADDRESS LIKE '%' || #{query} || '%'
+	</select>
+	
+	<resultMap type="bloodcenterVO" id="reservationMap">
+	
+		<result column="BLOOD_CENTER_ID" property="bloodCenterId" />
+		<result column="CENTER_TYPE" property="centerType" />
+		<result column="CENTER_NAME" property="centerName" />
+		<result column="SEAT_COUNT" property="seatCount" />
+		
+		
+	</resultMap>
+
+</mapper>

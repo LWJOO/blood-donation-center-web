@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+	<typeAliases>
+		<typeAlias type="kr.ac.kopo.board.vo.BoardVO"                     alias="boardVO"             />
+		<typeAlias type="kr.ac.kopo.participation.vo.ParticipationVO"     alias="participationVO"     />
+		<typeAlias type="kr.ac.kopo.participation.vo.BloodCenterVO"       alias="bloodcenterVO"       />
+		<typeAlias type="kr.ac.kopo.participation.vo.SurveyVO"            alias="surveyVO"            />
+		<typeAlias type="kr.ac.kopo.participation.vo.BloodDonationTypeVO" alias="blooddonationtypeVO" />
+		<typeAlias type="kr.ac.kopo.costomercenter.vo.BloodFAQVO"         alias="bloodFAQVO"          />
+		<typeAlias type="kr.ac.kopo.login.vo.MemberVO"                    alias="memberVO"            />
+		<typeAlias type="kr.ac.kopo.event.vo.EventVO"                     alias="eventVO"             />
+		<typeAlias type="kr.ac.kopo.event.vo.EventProductVO"              alias="eventproductVO"      />
+		<typeAlias type="kr.ac.kopo.event.vo.NewsVO"                      alias="newsVO"              />
+		<typeAlias type="kr.ac.kopo.announcement.vo.AnnouncementVO"       alias="announcementVO"      />
+		<typeAlias type="kr.ac.kopo.main.vo.BloodVO"                      alias="bloodVO"             />
+		<typeAlias type="kr.ac.kopo.main.vo.DonationVO"                   alias="donationVO"          />
+		<typeAlias type="kr.ac.kopo.main.vo.ReservationVO"                alias="reservationVO"       />
+	</typeAliases>
+</configuration>

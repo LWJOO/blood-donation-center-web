@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="event.dao.AnnouncementDAO">
+    <select id="noticeListPage" parameterType="map" resultMap="announcementMap">
+        SELECT NOTICE_NO, TITLE, TO_CHAR(WRITE_TIME, 'YYYY-MM-DD HH24:MM:SS') AS WRITE_TIME, WRITER_NO
+        FROM NOTICE
+        ORDER BY NOTICE_NO DESC
+        OFFSET #{offset} ROWS FETCH NEXT #{limit} ROWS ONLY
+    </select>
+
+    <select id="noticeTotalCount" resultType="int">
+        SELECT COUNT(*) FROM NOTICE
+    </select>
+
+    <select id="noticeDetail" parameterType="long" resultMap="announcementMap">
+        SELECT NOTICE_NO, TITLE, CONTENT, TO_CHAR(WRITE_TIME, 'YYYY-MM-DD HH24:MM:SS') AS WRITE_TIME, WRITER_NO
+        FROM NOTICE
+        WHERE NOTICE_NO = #{noticeNo}
+    </select>
+    
+    <insert id="insertAnnouncement" parameterType="AnnouncementVO">
+    	INSERT INTO NOTICE (NOTICE_NO, TITLE, CONTENT, WRITER_NO)
+		VALUES (NOTICE_SEQ.NEXTVAL,
+				#{title},
+				#{content},
+				#{writerNo})
+    </insert>
+    
+    <resultMap type="announcementVO" id="announcementMap">
+	
+		<result column="NOTICE_NO"  property="noticeNo"  />
+		<result column="WRITE_TIME" property="writeTime" />
+		<result column="WRITER_NO"  property="writerNo"  />
+
+	</resultMap>
+</mapper>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="participation.dao.ParticipationDAO">
+
+	<!-- 예약조회 -->
+	<select id="reservation" parameterType="map" resultType="ParticipationVO" resultMap="reservationMap">
+		SELECT M.RESERVE_TIME, S.SEAT_COUNT, COUNT(*) AS SEAT_NO
+  		  FROM BLOOD_RESERVATION M
+          JOIN BLOOD_CENTER S ON S.BLOOD_CENTER_ID = M.CENTER_NO
+		 WHERE CENTER_NO = #{centerNo}
+		   AND RESERVE_DATE = TO_DATE(#{reserveDate}, 'YYYY-MM-DD')
+		 GROUP BY M.RESERVE_TIME, S.SEAT_COUNT
+	</select>
+	
+	<insert id="reserve" parameterType="map">
+	    INSERT INTO BLOOD_RESERVATION
+	        (RESERVATION_NO, USER_NO, CENTER_NO, BLOOD_TYPE_NO, RESERVE_TIME, RESERVE_DATE)
+	    VALUES
+	        (RESERVATION_SEQ.NEXTVAL, #{userNo}, #{centerNo}, #{bloodTypeNo}, #{reserveTime}, TO_DATE(#{reserveDate}, 'YYYY-MM-DD'))
+	</insert>
+	
+	<resultMap type="participationVO" id="reservationMap">
+	
+		<result column="RESERVATION_NO" property="reservationNo" />
+		<result column="USER_NO" property="userNo" />
+		<result column="CENTER_NO" property="centerNo" />
+		<result column="BLOOD_TYPE_NO" property="bloodTypeNo" />
+		<result column="RESERVE_TIME" property="reserveTime" />
+		<result column="RESERVE_DATE" property="reserveDate" />
+		<result column="SEAT_NO" property="seatNo" />
+		<result column="SEAT_COUNT" property="seatCount" />
+		
+
+	</resultMap>
+
+</mapper>

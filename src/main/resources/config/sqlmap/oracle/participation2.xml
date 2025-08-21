@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="participation.dao.SurveyDAO">
+
+	<!-- 전체 조회 -->
+	<insert id="insertSurvey" parameterType="SurveyVO">
+	    <selectKey keyProperty="id" resultType="long" order="BEFORE">
+	        SELECT ELECTRONIC_SURVEY_SEQ.NEXTVAL FROM DUAL
+	    </selectKey>
+	    INSERT INTO ELECTRONIC_SURVEY (
+	        ID,
+	        NAME,
+	        JUMIN_FRONT,
+	        JUMIN_BACK,
+	        ANSWERS,
+	        DETAILS,
+	        AGREE,
+	        IS_STUDENT,
+	        SURVEY_DATE
+	    ) VALUES (
+	        #{id},
+	        #{name},
+	        #{juminFront},
+	        #{juminBack},
+	        #{answers, jdbcType=CLOB},
+	        #{details, jdbcType=CLOB},
+	        #{agree},
+	        #{isStudent},
+	        SYSDATE
+	    )
+	</insert>
+	
+	<resultMap type="SurveyVO" id="reservationMap">
+	
+		<result column="JUMIN_FRONT" property="juminFront" />
+		<result column="JUMIN_BACK" property="juminBack" />
+		<result column="IS_STUDENT" property="isStudent" />
+		<result column="SURVEY_DATE" property="surveyDate" />
+
+	</resultMap>
+
+</mapper>

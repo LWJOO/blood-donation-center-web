@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="board.dao.BoardDAO">
+
+	<!-- 전체 조회 -->
+	<select id="selectAllBoard" resultType="BoardVO" resultMap="boardMap">
+		SELECT NO, TITLE, WRITER, TO_CHAR(REG_DATE,'YYYY-MM-DD')
+		  FROM TBL_BOARD
+		 ORDER BY NO DESC
+	</select>
+	
+	<select id="selectById" parameterType="int" resultType="BoardVO" resultMap="boardMap">
+		SELECT NO, TITLE, WRITER, CONTENT, VIEW_CNT, TO_CHAR(REG_DATE,'YYYY-MM-DD')
+		  FROM TBL_BOARD
+		 WHERE NO = #{NO}
+	</select>
+	
+	<resultMap type="boardVO" id="boardMap">
+		<result column="REG_DATE" property="regDate" />
+		<result column="VIEW_CNT" property="viewCnt" />
+		<result column="TO_CHAR(REG_DATE,'YYYY-MM-DD')" property="regDate" />
+	</resultMap>
+</mapper>

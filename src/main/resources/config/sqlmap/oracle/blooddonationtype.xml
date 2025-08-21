@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="participation.dao.BloodDonationTypeDAO">
+
+	<!-- 전체 센터 조회 -->
+	<select id="selectAllTypes" resultType="kr.ac.kopo.participation.vo.BloodDonationTypeVO" resultMap="donationMap">
+	    SELECT *
+	    FROM BLOOD_DONATION_TYPE
+	</select>
+	
+	
+	<resultMap type="blooddonationtypeVO" id="donationMap">
+	
+		<result column="BLOOD_TYPE_NO" property="bloodTypeNo" />
+		<result column="BLOOD_TYPE_NAME" property="bloodTypeName" />
+		<result column="DURATION_MIN" property="durationMin" />
+		<result column="AMOUNT_ML" property="amountMl" />
+		
+		
+	</resultMap>
+
+</mapper>

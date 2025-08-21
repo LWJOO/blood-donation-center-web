@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="participation.dao.BloodQAADAO">
+
+	<select id="qaaList" parameterType="map" resultType="kr.ac.kopo.costomercenter.vo.BloodQAAVO" resultMap="reservationMap">
+	    SELECT 
+	    	QUESTION_NO,
+	        TITLE,
+	        TO_CHAR(WRITE_TIME, 'YYYY-MM-DD HH24:MI:SS') AS WRITE_TIME,
+	        ANSWER
+	    FROM BLOODCROSS_QAA
+	    ORDER BY QUESTION_NO DESC
+	    OFFSET #{offset} ROWS FETCH NEXT #{limit} ROWS ONLY
+	</select>
+	
+	<!-- 전체 개수 -->
+	<select id="qaaCount" resultType="int">
+	    SELECT COUNT(*) FROM BLOODCROSS_QAA
+	</select>
+	
+	<!-- 상세 조회 -->
+	<select id="qaaDetail" parameterType="int" resultType="kr.ac.kopo.costomercenter.vo.BloodQAAVO" resultMap="reservationMap">
+	    SELECT 
+	        QUESTION_NO,
+	        WRITER_NO,
+	        TITLE,
+	        CONTENT,
+	        WRITE_TIME,
+	        ANSWERER_NO,
+	        ANSWER,
+	        ANSWER_TIME
+	    FROM BLOODCROSS_QAA
+	    WHERE QUESTION_NO = #{questionNo}
+	</select>
+	
+	
+	<insert id="insertQna" parameterType="kr.ac.kopo.costomercenter.vo.BloodQAAVO">
+	    <selectKey keyProperty="questionNo" resultType="int" order="BEFORE">
+	        SELECT QNA_SEQ.NEXTVAL FROM DUAL
+	    </selectKey>
+	    INSERT INTO BLOODCROSS_QAA (
+	        QUESTION_NO, WRITER_NO, TITLE, CONTENT, WRITE_TIME
+	    ) VALUES (
+	        #{questionNo}, #{writerNo}, #{title}, #{content}, SYSDATE
+	    )
+	</insert>
+	
+	<resultMap type="kr.ac.kopo.costomercenter.vo.BloodQAAVO" id="reservationMap">
+	
+		<result column="QUESTION_NO" property="questionNo" />
+		<result column="WRITER_NO" property="writerNo" />
+		<result column="WRITE_TIME" property="writeTime" />
+		<result column="ANSWERER_NO" property="answererNo" />
+		<result column="ANSWER_TIME" property="answerTime" />
+		
+
+	</resultMap>
+	
+</mapper>

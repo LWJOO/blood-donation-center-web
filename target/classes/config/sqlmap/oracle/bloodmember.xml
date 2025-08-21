@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="login.dao.MemberDAO">
+
+	<!-- 전체 조회 -->
+	<select id="login" parameterType="memberVO" resultType="memberVO" resultMap="memberMap">
+		SELECT *
+		  FROM USER_TABLE
+		 WHERE ID=#{id} AND PASSWORD=#{password}
+	</select>
+	
+
+	<insert id="join" parameterType="memberVO">
+		INSERT INTO USER_TABLE (
+		    USER_NO,
+		    NAME,
+		    USER_TYPE_NO,
+		    PHONE,
+		    EMAIL,
+		    SSN_FRONT,
+		    SSN_BACK,
+		    ID,
+		    PASSWORD,
+		    ADDRESS,
+		    BLOOD_TYPE_NO,
+		    WEIGHT,
+		    HEIGHT
+		) VALUES (
+		    USER_SEQ.NEXTVAL,
+		    #{name},      
+		    #{userTypeNo},               
+		    #{phone},    
+		    #{email},  
+		    #{ssnFront},           
+		    #{ssnBack},      
+		    #{id},             
+		    #{password},       
+		    #{address},     
+		    #{bloodTypeNo, jdbcType=INTEGER},              
+		    #{weight, jdbcType=DOUBLE},
+			#{height, jdbcType=DOUBLE}   
+		)
+
+	</insert>	
+	
+	<update id="update" parameterType="memberVO">
+		UPDATE USER_TABLE
+		   SET NAME       = #{name},
+		       PHONE      = #{phone},
+		       EMAIL      = #{email},
+		       ADDRESS    = #{address},
+		       WEIGHT     = #{weight},
+		       HEIGHT     = #{height}
+		 WHERE USER_NO    = #{userNo}
+	</update>
+	
+	<resultMap type="memberVO" id="memberMap">
+	
+		<result column="USER_NO" property="userNo" />
+		<result column="USER_TYPE_NO" property="userTypeNo" />
+		<result column="SSN_FRONT" property="ssnFront" />
+		<result column="SSN_BACK" property="ssnBack" />
+		<result column="BLOOD_TYPE_NO" property="bloodTypeNo" />
+
+	</resultMap>
+
+</mapper>
